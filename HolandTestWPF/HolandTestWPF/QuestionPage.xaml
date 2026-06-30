@@ -1,0 +1,119 @@
+﻿<Page x:Class="HolandTest.QuestionPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:HolandTest"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="QuestionPage"
+      FlowDirection="RightToLeft">
+    <Grid Background="#FAFAFA">
+        <!--<StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock x:Name="QuestionNumberText" Text="שאלה 1 מתוך 30" FontSize="16" Foreground="Gray" HorizontalAlignment="Center"/>
+
+            <Border Background="White" CornerRadius="15" Padding="30" Margin="0,20" >
+                <TextBlock x:Name="QuestionText" Text="אני נהנה לפתור בעיות מתמטיות מורכבות" FontSize="24" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="500"/>
+            </Border>
+
+            <TextBlock Text="בחר את מידת ההזדהות שלך:" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,40">
+                <Button Content="כלל לא מסכים" Tag="1" Click="Answer_Click" Width="100" Height="80" Background="#FF6B6B"/>
+                <Button Content="לא מסכים" Tag="2" Click="Answer_Click" Width="100" Height="80" Background="#FFADAD"/>
+                <Button Content="נייטרלי" Tag="3" Click="Answer_Click" Width="100" Height="80" Background="#FFD6A5"/>
+                <Button Content="מסכים" Tag="4" Click="Answer_Click" Width="100" Height="80" Background="#CAFFBF"/>
+                <Button Content="מסכים מאוד" Tag="5" Click="Answer_Click" Width="100" Height="80" Background="#9BF6FF"/>
+            </StackPanel>
+
+            <Grid Width="600">
+                <Button Content="חזור" HorizontalAlignment="Right" Width="100" Background="Gray" Click="Back_Click"/>
+                <Button Content="הבא" HorizontalAlignment="Left" Width="100" Background="Gray" Click="Next_Click"/>
+            </Grid>
+        </StackPanel>-->
+        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0.5*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="0.5*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="0.5*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="0.2*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="0.5*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="1" x:Name="QuestionNumberText" Text="שאלה 1 מתוך 30" 
+                   FontSize="18" Foreground="Gray" HorizontalAlignment="Center"/>
+
+        <!--<Border Grid.Row="3" Background="White" CornerRadius="15" Padding="40" 
+            <Border.Effect>
+            <DropShadowEffect BlurRadius="10" ShadowDepth="2" Color="Gray" Opacity="0.2"/>
+            </Border.Effect>
+            
+            <TextBlock x:Name="QuestionText" Text="אני נהנה לפתור בעיות מתמטיות מורכבות" 
+                       FontSize="26" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"/>
+        </Border>-->
+        <Border Grid.Row="3" Background="White" CornerRadius="15" Padding="40" HorizontalAlignment="Center" MaxWidth="700">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="10" ShadowDepth="2" Color="Gray" Opacity="0.2"/>
+            </Border.Effect>
+
+            <TextBlock x:Name="QuestionText" Text="אני נהנה לפתור בעיות מתמטיות מורכבות" 
+               FontSize="26" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"/>
+        </Border>
+        <TextBlock Grid.Row="5" Text="בחר את מידת ההזדהות שלך:" HorizontalAlignment="Center" FontSize="18"/>
+
+        <UniformGrid Grid.Row="7" Rows="1" Columns="5" HorizontalAlignment="Center" Width="800">
+            <Button Tag="1" Click="Answer_Click" Height="120" Width="120" Background="#FF6B6B" Style="{StaticResource RatingButtonStyle}">
+                <StackPanel VerticalAlignment="Center">
+                    <Image  Height="50" Width="50"/> 
+                    <Border Height="5"/>
+                    <TextBlock Text="כלל לא מסכים" TextAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <Button Tag="2" Click="Answer_Click" Height="120" Width="120" Background="#FFADAD" Style="{StaticResource RatingButtonStyle}">
+                <StackPanel VerticalAlignment="Center">
+                    <Image  Height="50" Width="50"/>
+                    <Border Height="5"/>
+                    <TextBlock Text="לא מסכים" TextAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <Button Tag="3" Click="Answer_Click" Height="120" Width="120" Background="#FFD6A5" Style="{StaticResource RatingButtonStyle}">
+                <StackPanel VerticalAlignment="Center">
+                    <Image  Height="50" Width="50"/>
+                    <Border Height="5"/>
+                    <TextBlock Text="נייטרלי" TextAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <Button Tag="4" Click="Answer_Click" Height="120" Width="120" Background="#CAFFBF" Style="{StaticResource RatingButtonStyle}">
+                <StackPanel VerticalAlignment="Center">
+                    <Image  Height="50" Width="50"/>
+                    <Border Height="5"/>
+                    <TextBlock Text="מסכים" TextAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <Button Tag="5" Click="Answer_Click" Height="120" Width="120" Background="#9BF6FF" Style="{StaticResource RatingButtonStyle}">
+                <StackPanel VerticalAlignment="Center">
+                    <Image  Height="50" Width="50"/>
+                    <Border Height="5"/>
+                    <TextBlock Text="מסכים מאוד" TextAlignment="Center"/>
+                </StackPanel>
+            </Button>
+        </UniformGrid>
+
+        <Grid Grid.Row="9" Width="800">
+            <Button Content="חזור" HorizontalAlignment="Left" Width="120" Height="40" Background="Gray" Click="Back_Click"/>
+            <Button Content="הבא" HorizontalAlignment="Right" Width="120" Height="40" Background="Gray" Click="Next_Click"/>
+        </Grid>
+    
+    </Grid>
+
+    
+</Page>

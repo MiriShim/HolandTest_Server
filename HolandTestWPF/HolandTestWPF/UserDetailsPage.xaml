@@ -1,0 +1,188 @@
+﻿<Page x:Class="HolandTest.UserDetailsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:HolandTest"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      
+      Title="UserDetailsPage"
+    FlowDirection="RightToLeft">
+    <Grid >
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#F0F4F8" Offset="0.0"/>
+                <GradientStop Color="#E6E9F0" Offset="1.0"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <!--<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="400">
+            <TextBlock Text="כמעט סיימנו!" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+            <TextBlock Text="אנא מלא/י את הפרטים הבאים לצורך קבלת התוצאות:" Margin="0,0,0,10"/>
+
+            <Label Content="שם מלא:"/>
+            <TextBox x:Name="NameBox" Height="30"/>
+
+            <Label Content="גיל:"/>
+            <TextBox x:Name="AgeBox" Height="30"/>
+
+            <Label Content="כתובת מייל:"/>
+            <TextBox x:Name="EmailBox" Height="30"/>
+
+            <Label Content="מין:"/>
+            <ComboBox x:Name="GenderBox" Height="30">
+                <ComboBoxItem Content="זכר"/>
+                <ComboBoxItem Content="נקבה"/>
+                
+            </ComboBox>
+
+            <Label Content="מספר פלאפון:"/>
+            <TextBox x:Name="PhoneBox" Height="30"/>
+
+            <Button Content="הצג תוצאות" Margin="0,30,0,0" Height="40" Click="ShowResults_Click"/>
+        </StackPanel>-->
+        <!--<Grid VerticalAlignment="Center" HorizontalAlignment="Center" Width="450">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="כמעט סיימנו!" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+            <TextBlock Grid.Row="1" Text="אנא מלא/י את הפרטים הבאים:" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Label Grid.Row="0" Grid.Column="0" Content="שם מלא:" VerticalAlignment="Center" Margin="0,5"/>
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="NameBox" Height="30" Margin="5"/>
+
+                <Label Grid.Row="1" Grid.Column="0" Content="גיל:" VerticalAlignment="Center" Margin="0,5"/>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="AgeBox" Height="30" Margin="5"/>
+
+                <Label Grid.Row="2" Grid.Column="0" Content="מייל:" VerticalAlignment="Center" Margin="0,5"/>
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="EmailBox" Height="30" Margin="5"/>
+
+                <Label Grid.Row="3" Grid.Column="0" Content="מין:" VerticalAlignment="Center" Margin="0,5"/>
+                --><!--<ComboBox Grid.Row="3" Grid.Column="1" x:Name="GenderBox" Height="30" Margin="5">
+                    <ComboBoxItem Content="זכר"/>
+                    <ComboBoxItem Content="נקבה"/>
+                  
+                </ComboBox>-->
+
+                <!--<RadioButton Grid.Row="3" Grid.Column="1" x:Name="GenderBox" Height="30" Margin="5">
+                    <RadioButton.Content="זכר"/>
+                    <RadioButton.Content="נקבה"/>
+                </RadioButton>--><!--
+                <StackPanel Grid.Row="3" Grid.Column="1"  Height="30" Margin="5">
+                    <RadioButton Content="זכר" />
+                    <RadioButton Content="נקבה" />
+                    
+                </StackPanel>
+
+                <Label Grid.Row="4" Grid.Column="0" Content="פלאפון:" VerticalAlignment="Center" Margin="0,5"/>
+                <TextBox Grid.Row="4" Grid.Column="1" x:Name="PhoneBox" Height="30" Margin="5"/>
+            </Grid>
+
+            <Grid Grid.Row="14" HorizontalAlignment="Center" Width="400">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="2*"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="2" Content="הצג תוצאות" Height="45" Click="ShowResults_Click"/>
+
+                <Button Grid.Column="0" Content="שמור פרטים" Height="35" 
+            Background="#7F8C8D" FontSize="14" VerticalAlignment="Center" 
+            Click="SaveDetails_Click"/>
+            </Grid>-->
+        <Grid VerticalAlignment="Center" HorizontalAlignment="Center" Width="400">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="15"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="15"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="15"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="15"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="כמעט סיימנו!" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center"/>
+            <TextBlock Grid.Row="2" Text="אנא מלא/י את הפרטים הבאים:" HorizontalAlignment="Center"/>
+
+            <Grid Grid.Row="4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Label Grid.Column="0" Content="שם מלא:" VerticalAlignment="Center"/>
+                <TextBox Grid.Column="1" x:Name="NameBox" Height="30"/>
+            </Grid>
+
+            <Grid Grid.Row="6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Label Grid.Column="0" Content="גיל:" VerticalAlignment="Center"/>
+                <TextBox Grid.Column="1" x:Name="AgeBox" Height="30"/>
+            </Grid>
+
+            <Grid Grid.Row="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Label Grid.Column="0" Content="מייל:" VerticalAlignment="Center"/>
+                <TextBox Grid.Column="1" x:Name="EmailBox" Height="30"/>
+            </Grid>
+
+            <Grid Grid.Row="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Label Grid.Column="0" Content="מין:" VerticalAlignment="Center"/>
+                <StackPanel Grid.Row="3" Grid.Column="1"  Height="30" Margin="5">
+                    <RadioButton Content="זכר" />
+                    <RadioButton Content="נקבה" />
+
+                </StackPanel>
+
+            </Grid>
+
+            <Grid Grid.Row="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Label Grid.Column="0" Content="פלאפון:" VerticalAlignment="Center"/>
+                <TextBox Grid.Column="1" x:Name="PhoneBox" Height="30"/>
+            </Grid>
+
+            <Button Grid.Row="14" Content="הצג תוצאות" Height="45" Click="ShowResults_Click"/>
+        </Grid>
+    </Grid>
+  
+</Page>

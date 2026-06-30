@@ -1,0 +1,428 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="SimiModel1.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Answers">
+          <Key>
+            <PropertyRef Name="AnswerId" />
+          </Key>
+          <Property Name="AnswerId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserId" Type="int" Nullable="false" />
+          <Property Name="QuestionId" Type="int" Nullable="false" />
+          <Property Name="Score" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Jobes">
+          <Key>
+            <PropertyRef Name="JobeId" />
+          </Key>
+          <Property Name="JobeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="JobeName" Type="nvarchar(max)" />
+          <Property Name="Information" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="JobeToTalent">
+          <Key>
+            <PropertyRef Name="JobeToTalentId" />
+          </Key>
+          <Property Name="JobeToTalentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="JobeId" Type="int" Nullable="false" />
+          <Property Name="TalentId" Type="int" Nullable="false" />
+          <Property Name="Persent" Type="int" />
+        </EntityType>
+        <EntityType Name="Questions">
+          <Key>
+            <PropertyRef Name="QuestionId" />
+          </Key>
+          <Property Name="QuestionId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="QuestionText" Type="nvarchar(max)" />
+          <Property Name="TalentId" Type="int" Nullable="false" />
+          <Property Name="Qindex" Type="int" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="Talents">
+          <Key>
+            <PropertyRef Name="TalentId" />
+          </Key>
+          <Property Name="TalentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TalentName" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="UserId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserName" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="Email" Type="nvarchar(max)" />
+          <Property Name="Age" Type="int" />
+          <Property Name="Phone" Type="nvarchar(max)" />
+          <Property Name="Gender" Type="bit" />
+          <Property Name="ScoreEnjoy" Type="int" />
+        </EntityType>
+        <Association Name="FK__Answers__Questio__3E52440B">
+          <End Role="Questions" Type="Self.Questions" Multiplicity="1" />
+          <End Role="Answers" Type="Self.Answers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Questions">
+              <PropertyRef Name="QuestionId" />
+            </Principal>
+            <Dependent Role="Answers">
+              <PropertyRef Name="QuestionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Answers__UserId__3D5E1FD2">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="Answers" Type="Self.Answers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="Answers">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__JobeToTal__JobeI__4316F928">
+          <End Role="Jobes" Type="Self.Jobes" Multiplicity="1" />
+          <End Role="JobeToTalent" Type="Self.JobeToTalent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Jobes">
+              <PropertyRef Name="JobeId" />
+            </Principal>
+            <Dependent Role="JobeToTalent">
+              <PropertyRef Name="JobeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__JobeToTal__Talen__440B1D61">
+          <End Role="Talents" Type="Self.Talents" Multiplicity="1" />
+          <End Role="JobeToTalent" Type="Self.JobeToTalent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Talents">
+              <PropertyRef Name="TalentId" />
+            </Principal>
+            <Dependent Role="JobeToTalent">
+              <PropertyRef Name="TalentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Questions__Talen__3A81B327">
+          <End Role="Talents" Type="Self.Talents" Multiplicity="1" />
+          <End Role="Questions" Type="Self.Questions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Talents">
+              <PropertyRef Name="TalentId" />
+            </Principal>
+            <Dependent Role="Questions">
+              <PropertyRef Name="TalentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="SimiModel1StoreContainer">
+          <EntitySet Name="Answers" EntityType="Self.Answers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Jobes" EntityType="Self.Jobes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="JobeToTalent" EntityType="Self.JobeToTalent" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Questions" EntityType="Self.Questions" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Talents" EntityType="Self.Talents" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Answers__Questio__3E52440B" Association="Self.FK__Answers__Questio__3E52440B">
+            <End Role="Questions" EntitySet="Questions" />
+            <End Role="Answers" EntitySet="Answers" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Answers__UserId__3D5E1FD2" Association="Self.FK__Answers__UserId__3D5E1FD2">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Answers" EntitySet="Answers" />
+          </AssociationSet>
+          <AssociationSet Name="FK__JobeToTal__JobeI__4316F928" Association="Self.FK__JobeToTal__JobeI__4316F928">
+            <End Role="Jobes" EntitySet="Jobes" />
+            <End Role="JobeToTalent" EntitySet="JobeToTalent" />
+          </AssociationSet>
+          <AssociationSet Name="FK__JobeToTal__Talen__440B1D61" Association="Self.FK__JobeToTal__Talen__440B1D61">
+            <End Role="Talents" EntitySet="Talents" />
+            <End Role="JobeToTalent" EntitySet="JobeToTalent" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Questions__Talen__3A81B327" Association="Self.FK__Questions__Talen__3A81B327">
+            <End Role="Talents" EntitySet="Talents" />
+            <End Role="Questions" EntitySet="Questions" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="SimiModel1" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="SimiEntities1" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Answers" EntityType="SimiModel1.Answer" />
+          <EntitySet Name="Jobes" EntityType="SimiModel1.Jobe" />
+          <EntitySet Name="JobeToTalents" EntityType="SimiModel1.JobeToTalent" />
+          <EntitySet Name="Questions" EntityType="SimiModel1.Question" />
+          <EntitySet Name="sysdiagrams" EntityType="SimiModel1.sysdiagram" />
+          <EntitySet Name="Talents" EntityType="SimiModel1.Talent" />
+          <EntitySet Name="Users" EntityType="SimiModel1.User" />
+          <AssociationSet Name="FK__Answers__Questio__3E52440B" Association="SimiModel1.FK__Answers__Questio__3E52440B">
+            <End Role="Question" EntitySet="Questions" />
+            <End Role="Answer" EntitySet="Answers" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Answers__UserId__3D5E1FD2" Association="SimiModel1.FK__Answers__UserId__3D5E1FD2">
+            <End Role="User" EntitySet="Users" />
+            <End Role="Answer" EntitySet="Answers" />
+          </AssociationSet>
+          <AssociationSet Name="FK__JobeToTal__JobeI__4316F928" Association="SimiModel1.FK__JobeToTal__JobeI__4316F928">
+            <End Role="Jobe" EntitySet="Jobes" />
+            <End Role="JobeToTalent" EntitySet="JobeToTalents" />
+          </AssociationSet>
+          <AssociationSet Name="FK__JobeToTal__Talen__440B1D61" Association="SimiModel1.FK__JobeToTal__Talen__440B1D61">
+            <End Role="Talent" EntitySet="Talents" />
+            <End Role="JobeToTalent" EntitySet="JobeToTalents" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Questions__Talen__3A81B327" Association="SimiModel1.FK__Questions__Talen__3A81B327">
+            <End Role="Talent" EntitySet="Talents" />
+            <End Role="Question" EntitySet="Questions" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Answer">
+          <Key>
+            <PropertyRef Name="AnswerId" />
+          </Key>
+          <Property Name="AnswerId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserId" Type="Int32" Nullable="false" />
+          <Property Name="QuestionId" Type="Int32" Nullable="false" />
+          <Property Name="Score" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Question" Relationship="SimiModel1.FK__Answers__Questio__3E52440B" FromRole="Answer" ToRole="Question" />
+          <NavigationProperty Name="User" Relationship="SimiModel1.FK__Answers__UserId__3D5E1FD2" FromRole="Answer" ToRole="User" />
+        </EntityType>
+        <EntityType Name="Jobe">
+          <Key>
+            <PropertyRef Name="JobeId" />
+          </Key>
+          <Property Name="JobeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="JobeName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Information" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="JobeToTalents" Relationship="SimiModel1.FK__JobeToTal__JobeI__4316F928" FromRole="Jobe" ToRole="JobeToTalent" />
+        </EntityType>
+        <EntityType Name="JobeToTalent">
+          <Key>
+            <PropertyRef Name="JobeToTalentId" />
+          </Key>
+          <Property Name="JobeToTalentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="JobeId" Type="Int32" Nullable="false" />
+          <Property Name="TalentId" Type="Int32" Nullable="false" />
+          <Property Name="Persent" Type="Int32" />
+          <NavigationProperty Name="Jobe" Relationship="SimiModel1.FK__JobeToTal__JobeI__4316F928" FromRole="JobeToTalent" ToRole="Jobe" />
+          <NavigationProperty Name="Talent" Relationship="SimiModel1.FK__JobeToTal__Talen__440B1D61" FromRole="JobeToTalent" ToRole="Talent" />
+        </EntityType>
+        <EntityType Name="Question">
+          <Key>
+            <PropertyRef Name="QuestionId" />
+          </Key>
+          <Property Name="QuestionId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="QuestionText" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="TalentId" Type="Int32" Nullable="false" />
+          <Property Name="Qindex" Type="Int32" />
+          <NavigationProperty Name="Answers" Relationship="SimiModel1.FK__Answers__Questio__3E52440B" FromRole="Question" ToRole="Answer" />
+          <NavigationProperty Name="Talent" Relationship="SimiModel1.FK__Questions__Talen__3A81B327" FromRole="Question" ToRole="Talent" />
+        </EntityType>
+        <EntityType Name="sysdiagram">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="Talent">
+          <Key>
+            <PropertyRef Name="TalentId" />
+          </Key>
+          <Property Name="TalentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TalentName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="JobeToTalents" Relationship="SimiModel1.FK__JobeToTal__Talen__440B1D61" FromRole="Talent" ToRole="JobeToTalent" />
+          <NavigationProperty Name="Questions" Relationship="SimiModel1.FK__Questions__Talen__3A81B327" FromRole="Talent" ToRole="Question" />
+        </EntityType>
+        <EntityType Name="User">
+          <Key>
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="UserId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserName" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Age" Type="Int32" />
+          <Property Name="Phone" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Gender" Type="Boolean" />
+          <Property Name="ScoreEnjoy" Type="Int32" />
+          <NavigationProperty Name="Answers" Relationship="SimiModel1.FK__Answers__UserId__3D5E1FD2" FromRole="User" ToRole="Answer" />
+        </EntityType>
+        <Association Name="FK__Answers__Questio__3E52440B">
+          <End Type="SimiModel1.Question" Role="Question" Multiplicity="1" />
+          <End Type="SimiModel1.Answer" Role="Answer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Question">
+              <PropertyRef Name="QuestionId" />
+            </Principal>
+            <Dependent Role="Answer">
+              <PropertyRef Name="QuestionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Answers__UserId__3D5E1FD2">
+          <End Type="SimiModel1.User" Role="User" Multiplicity="1" />
+          <End Type="SimiModel1.Answer" Role="Answer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="Answer">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__JobeToTal__JobeI__4316F928">
+          <End Type="SimiModel1.Jobe" Role="Jobe" Multiplicity="1" />
+          <End Type="SimiModel1.JobeToTalent" Role="JobeToTalent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Jobe">
+              <PropertyRef Name="JobeId" />
+            </Principal>
+            <Dependent Role="JobeToTalent">
+              <PropertyRef Name="JobeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__JobeToTal__Talen__440B1D61">
+          <End Type="SimiModel1.Talent" Role="Talent" Multiplicity="1" />
+          <End Type="SimiModel1.JobeToTalent" Role="JobeToTalent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Talent">
+              <PropertyRef Name="TalentId" />
+            </Principal>
+            <Dependent Role="JobeToTalent">
+              <PropertyRef Name="TalentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Questions__Talen__3A81B327">
+          <End Type="SimiModel1.Talent" Role="Talent" Multiplicity="1" />
+          <End Type="SimiModel1.Question" Role="Question" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Talent">
+              <PropertyRef Name="TalentId" />
+            </Principal>
+            <Dependent Role="Question">
+              <PropertyRef Name="TalentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="SimiModel1StoreContainer" CdmEntityContainer="SimiEntities1">
+          <EntitySetMapping Name="Answers">
+            <EntityTypeMapping TypeName="SimiModel1.Answer">
+              <MappingFragment StoreEntitySet="Answers">
+                <ScalarProperty Name="Score" ColumnName="Score" />
+                <ScalarProperty Name="QuestionId" ColumnName="QuestionId" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="AnswerId" ColumnName="AnswerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Jobes">
+            <EntityTypeMapping TypeName="SimiModel1.Jobe">
+              <MappingFragment StoreEntitySet="Jobes">
+                <ScalarProperty Name="Information" ColumnName="Information" />
+                <ScalarProperty Name="JobeName" ColumnName="JobeName" />
+                <ScalarProperty Name="JobeId" ColumnName="JobeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="JobeToTalents">
+            <EntityTypeMapping TypeName="SimiModel1.JobeToTalent">
+              <MappingFragment StoreEntitySet="JobeToTalent">
+                <ScalarProperty Name="Persent" ColumnName="Persent" />
+                <ScalarProperty Name="TalentId" ColumnName="TalentId" />
+                <ScalarProperty Name="JobeId" ColumnName="JobeId" />
+                <ScalarProperty Name="JobeToTalentId" ColumnName="JobeToTalentId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Questions">
+            <EntityTypeMapping TypeName="SimiModel1.Question">
+              <MappingFragment StoreEntitySet="Questions">
+                <ScalarProperty Name="Qindex" ColumnName="Qindex" />
+                <ScalarProperty Name="TalentId" ColumnName="TalentId" />
+                <ScalarProperty Name="QuestionText" ColumnName="QuestionText" />
+                <ScalarProperty Name="QuestionId" ColumnName="QuestionId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="SimiModel1.sysdiagram">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="definition" ColumnName="definition" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Talents">
+            <EntityTypeMapping TypeName="SimiModel1.Talent">
+              <MappingFragment StoreEntitySet="Talents">
+                <ScalarProperty Name="TalentName" ColumnName="TalentName" />
+                <ScalarProperty Name="TalentId" ColumnName="TalentId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Users">
+            <EntityTypeMapping TypeName="SimiModel1.User">
+              <MappingFragment StoreEntitySet="Users">
+                <ScalarProperty Name="ScoreEnjoy" ColumnName="ScoreEnjoy" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Age" ColumnName="Age" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

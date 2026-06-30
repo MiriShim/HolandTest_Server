@@ -1,0 +1,160 @@
+﻿<Page x:Class="HolandTest.ResultsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:HolandTest"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      FlowDirection="RightToLeft"
+      Title="ResultsPage">
+    <!--<ScrollViewer>-->
+        <!--<Grid >
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#F0F4F8" Offset="0.0"/>
+                    <GradientStop Color="#E6E9F0" Offset="1.0"/>
+                </LinearGradientBrush>
+            </Grid.Background>
+            <StackPanel Margin="20">
+                <TextBlock Text="תוצאות האבחון התעסוקתי שלך" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+                <Border Background="White" CornerRadius="10" Padding="20" Margin="0,0,0,20">
+                    <ItemsControl x:Name="TypesList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="50"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Name}" FontWeight="Bold" VerticalAlignment="Center"/>
+                                    <ProgressBar Grid.Column="1" Value="{Binding Score}" Maximum="100" Height="20" Foreground="{StaticResource SecondaryColor}"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding ScoreString}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+
+                <TextBlock Text="מקצועות מומלצים עבורך:" FontSize="22" FontWeight="Bold" Margin="0,10"/>
+                <StackPanel x:Name="JobsPanel" Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Border Width="200" Background="White" CornerRadius="10" Margin="10" Padding="10">
+                        <StackPanel>
+                            <Image  Height="100" Stretch="Uniform"/>
+                            <TextBlock Text="אדריכל" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5"/>
+                            <Button  Name="JobDetails" Content="פרטים נוספים" Click="JobDetails_Click"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Margin="0,40,0,0" HorizontalAlignment="Center">
+                    <Button Content="משוב על השאלון" Width="200" Background="#95A5A6" Click="Button_Click"/>
+                    <Button Content="מדוע לא נהניתי בעבודות קודמות?" Width="250" Margin="0,10" Background="#E67E22" Click="WhyNotEnjoy_Click"/>
+                    <Button Content="יציאה" Width="100" Background="#E74C3C" Click="Exit_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>-->
+        <Grid>
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#F8FAFC" Offset="0.0"/>
+                    <GradientStop Color="#E2E8F0" Offset="1.0"/>
+                </LinearGradientBrush>
+            </Grid.Background>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <Grid HorizontalAlignment="Center" MaxWidth="1000">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="40"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="40"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="20"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="50"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="1" HorizontalAlignment="Center">
+                        <TextBlock Text="סיכום האבחון התעסוקתי" FontSize="36" FontWeight="ExtraBold" Foreground="{StaticResource PrimaryColor}" TextAlignment="Center"/>
+                        <Border Height="4" Width="100" Background="{StaticResource SecondaryColor}" HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <Border Grid.Row="3" Background="White" CornerRadius="20" Padding="30">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="25" ShadowDepth="5" Color="#B0B0B0" Opacity="0.2"/>
+                        </Border.Effect>
+
+                        <StackPanel>
+                            <TextBlock Text="הפרופיל האישיותי שלך" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+
+                            <ItemsControl x:Name="TypesList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Height="50">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="120"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="60"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBlock Grid.Column="0" Text="{Binding Name}" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="16"/>
+
+                                            <Grid Grid.Column="1" VerticalAlignment="Center">
+                                                <ProgressBar Value="{Binding Score}" Maximum="100" Height="15" Foreground="{StaticResource PrimaryColor}">
+                                                    <ProgressBar.Triggers>
+                                                        <EventTrigger RoutedEvent="Loaded">
+                                                            <BeginStoryboard>
+                                                                <Storyboard>
+                                                                    <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:1.5"/>
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </EventTrigger>
+                                                    </ProgressBar.Triggers>
+                                                </ProgressBar>
+                                            </Grid>
+
+                                            <TextBlock Grid.Column="2" Text="{Binding ScoreString}" VerticalAlignment="Center" HorizontalAlignment="Right" FontWeight="Bold"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Grid.Row="5" Text="מקצועות מומלצים עבורך" FontSize="24" FontWeight="Bold" HorizontalAlignment="Right"/>
+
+                    <WrapPanel Grid.Row="7" x:Name="JobsPanel" HorizontalAlignment="Center">
+                        <Border Width="220" Height="280" Background="White" CornerRadius="15" Margin="10">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="15" ShadowDepth="2" Color="#DDD" Opacity="0.4"/>
+                            </Border.Effect>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <!--<Image Source="/Images/job_placeholder.png" Stretch="Uniform" Margin="15"/>-->
+                                <TextBlock Grid.Row="1" Text="אדריכל מערכות" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5"/>
+                                <Button Grid.Row="2" Content="לפרטים נוספים" Height="35" Width="150" Margin="0,15" Background="{StaticResource SecondaryColor}"/>
+                            </Grid>
+                        </Border>
+                    </WrapPanel>
+
+                    <UniformGrid Grid.Row="9" Columns="3" Width="700">
+                        <Button Content="משוב אישי" Height="45" Width="180" Background="#94A3B8" Click="Feedback_Click" Name="FeedBackbt"/>
+                        <Button Content="ניתוח עבודות עבר" Height="45" Width="180" Background="#E67E22" Click="WhyNotEnjoy_Click"/>
+                        <Button Content="סיום ויציאה" Height="45" Width="180" Background="#EF4444" Click="Exit_Click"/>
+                    </UniformGrid>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+
+</Page>
